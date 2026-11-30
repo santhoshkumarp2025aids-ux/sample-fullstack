@@ -2,7 +2,7 @@ const User = require("../models/user")
 
 const registerUser = async(req, res) =>{
     try{
-        const { name, email, password, age} = req.body
+        const {name, email, password, age} = req.body
 
         const data = new User({
             name,
