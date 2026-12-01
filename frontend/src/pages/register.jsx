@@ -53,7 +53,8 @@ function Register() {
             className="border p-1 rounded"/>
             <p>{errors.age?.message}</p><br/>
 
-            <button type="submit"  className=" bg-purple-600 text-white p-3 rounded-lg font-bold hover:bg-purple-800">Submit</button>
+            <button type="submit" 
+            className=" bg-purple-600 text-white p-3 rounded-lg font-bold hover:bg-purple-800">Submit</button>
         </form>
         </div>
     );

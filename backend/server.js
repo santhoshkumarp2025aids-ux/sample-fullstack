@@ -16,6 +16,10 @@ app.use(express.json())
 
 app.use("/api/users", userRoutes);
 
+app.get("/api/get", (req, res) => {
+    res.send("Backend is working successfully");
+});
+
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")
 })
