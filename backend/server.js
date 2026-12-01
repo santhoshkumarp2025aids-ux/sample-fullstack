@@ -14,7 +14,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-app.use("/api/users", userRoutes);
+app.use("/api/users", userRoutes)
 
 app.get("/api/get", (req, res) => {
     res.send("Backend is working successfully");

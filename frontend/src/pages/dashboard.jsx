@@ -4,7 +4,7 @@ import API from '../components/api';
 function Dashboard() {
   const location=useLocation();
   const[userdata,setuserdata]=useState("")
-
+  
   {/*function displayData(){
     setuserdata(location.state);
     console.log(location.state  )
