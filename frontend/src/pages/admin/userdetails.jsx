@@ -30,11 +30,13 @@ function Details() {
           <h1>Admin Dashboard</h1>
           <table className="bg-white border-amber-500 m-5 border-2 w-[70%] ">
             <thead className="border-b-2 bg-gray-200">
+              <tr>
               <th className="border-r-2 p-2">S.no</th>
               <th className="border-r-2 p-2">user id</th>
               <th className="border-r-2 p-2">name</th>
               <th className="border-r-2 p-2">email</th>
               <th className=" p-2">age</th>
+              </tr>
             </thead>
             <tbody>
               {userdata.map((user, index) => (
