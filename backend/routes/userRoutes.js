@@ -9,16 +9,14 @@ const {
 
 const {
     getusers,
-    getuserdata
+    getuserdata,
+    updateuserprofile
 } = require("../controller/usercontroller");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
 
-// ithu Register kku
 router.post("/register", registerUser);
-
-// ithu Login kku
 router.post("/login", loginUser);
 
 
@@ -35,5 +33,11 @@ router.get(
     authmiddleware,
     getuserdata
 );
+
+router.patch("/updateuserprofile",
+    authmiddleware,
+    authorizedrole("admin"),
+    updateuserprofile
+)
 
 module.exports = router;
