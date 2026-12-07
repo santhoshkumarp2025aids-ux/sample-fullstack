@@ -10,12 +10,35 @@ connectDB()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const errormiddleware=require("./middleware/errorhandlingmiddleware")
+const ratelimitmiddleware = require("./middleware/ratelimitmiddleware")
 
-app.use(cors())
+const allowedorigin = ["http://localhost:5173"]
+
+const corsOption={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }if (allowedorigin.includes(origin)){
+            callback(null,true)
+        }else{
+            callback(new Error("Not Allowed By Cors"))
+        
+    }
+},
+
+
+methods:["GET","POST","PUT","DELETE","PATCH"],
+allowedHeaders:["content-Type","Authorization"]
+}
+
+app.use(cors(corsOption))
 app.use(express.json())
-app.use("/api/users", userRoutes);
-app.use("/api/auth",authRoutes)
+
+app.use(ratelimitmiddleware)
+app.use("/api/users",ratelimitmiddleware, userRoutes);
+app.use("/api/auth",ratelimitmiddleware,authRoutes)
 app.use(errormiddleware)
+
 
 app.get("/api/get", (req, res) => {
 res.send("Backend API is working successfully!");

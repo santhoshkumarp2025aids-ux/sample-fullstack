@@ -33,7 +33,7 @@ const registerUser = async (req, res) => {
 
         await data.save();
 
-        // Generate JWT token
+    
         const token = jwt.sign(
             {
                 id: data._id,
