@@ -7,14 +7,19 @@ const {
     loginUser
 } = require("../controller/authcontroller");
 
+
 const {
     getusers,
-    getuserdata,
-    updateuserprofile
+    getuserbyId,
+    updateuserprofile,
+    uploadProfilePhoto,
+    getProfilePhoto
 } = require("../controller/usercontroller");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
+const upload = require("../middleware/uploadmiddleware");
+
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
@@ -27,17 +32,31 @@ router.get(
     getusers
 );
 
-
 router.get(
-    "/getuserdata",
+    "/getuserbyid",
     authmiddleware,
-    getuserdata
+    getuserbyId
 );
 
-router.patch("/updateuserprofile",
+router.patch(
+    "/updateuser",
     authmiddleware,
     authorizedrole("admin"),
     updateuserprofile
-)
+);
+
+
+router.post(
+    "/upload-profile-photo",
+    authmiddleware,
+    upload.single("profilePhoto"),
+    uploadProfilePhoto
+);
+
+router.get(
+    "/get-profile-photo",
+    authmiddleware,
+    getProfilePhoto
+);
 
 module.exports = router;

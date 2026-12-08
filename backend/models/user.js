@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
     name:{
         type:String,
         required:true,
-        trimm:true
+        trim:true
     },
     email:{
         type:String,
@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema({
 
     password:{
         type:String,
-        requires:true,
+        required:true,
         trim:true
     } ,
     age: {
@@ -23,8 +23,13 @@ const userSchema = new mongoose.Schema({
     },
     role:{
         type:String,
-        reole:"user",
+        role:"user",
         default:"user"
+    },
+
+    profilePhotoKey:{
+        type:String,
+        default:null
     }
 })
 
