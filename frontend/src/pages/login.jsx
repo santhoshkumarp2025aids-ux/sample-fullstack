@@ -78,7 +78,12 @@ function handlechange(e) {
                     <button type="submit"
                         className="bg-purple-600 text-white p-3 rounded-lg font-bold hover:bg-purple-800">
                         Submit
-                    </button>
+                    </button><br/><br/>
+
+                    <label>If you do not have an account</label><br/>
+
+                    <button type="button" onClick={() => navigate("/register")}
+                            className="bg-purple-600 text-white p-3 rounded-lg font-bold hover:bg-purple-800">Register</button>
 
                 </form>
             </div>
